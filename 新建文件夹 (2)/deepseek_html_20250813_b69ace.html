@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>文件分享指南 | 下载链接分享</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #3498db;
+            --primary-dark: #2980b9;
+            --secondary: #2ecc71;
+            --dark: #2c3e50;
+            --light: #ecf0f1;
+            --gray: #95a5a6;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2980, #26d0ce);
+            color: #333;
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            color: white;
+        }
+        
+        header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        header p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+        
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin: 40px 0;
+        }
+        
+        @media (max-width: 900px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            transition: transform 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .card-header {
+            background: var(--primary);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .card-header h2 {
+            font-size: 1.6rem;
+            margin: 0;
+        }
+        
+        .card-body {
+            padding: 30px;
+        }
+        
+        .download-card .card-body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .download-btn {
+            display: inline-flex;
+            align-items: center;
+            padding: 15px 30px;
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin: 20px 0;
+            transition: all 0.3s ease;
+        }
+        
+        .download-btn:hover {
+            background: var(--primary-dark);
+            transform: scale(1.05);
+        }
+        
+        .download-btn i {
+            margin-right: 10px;
+        }
+        
+        .file-name {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+            font-family: monospace;
+            font-size: 1.1rem;
+            word-break: break-all;
+            text-align: center;
+            width: 100%;
+        }
+        
+        .share-methods {
+            margin-top: 20px;
+        }
+        
+        .share-methods h3 {
+            margin-bottom: 15px;
+            color: var(--dark);
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 8px;
+        }
+        
+        .method {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+        }
+        
+        .method h4 {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        
+        .method h4 i {
+            margin-right: 10px;
+            font-size: 1.4rem;
+        }
+        
+        .steps {
+            padding-left: 25px;
+        }
+        
+        .steps li {
+            margin-bottom: 10px;
+        }
+        
+        .url-box {
+            background: #2c3e50;
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-family: monospace;
+            word-break: break-all;
+        }
+        
+        .copy-btn {
+            background: var(--secondary);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s;
+            display: block;
+            width: 100%;
+            margin-top: 10px;
+        }
+        
+        .copy-btn:hover {
+            background: #27ae60;
+        }
+        
+        .instructions {
+            background: #e3f2fd;
+            border-left: 4px solid var(--primary);
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: white;
+            margin-top: 40px;
+            font-size: 1rem;
+        }
+        
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .card-body {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-share-alt"></i> 文件下载链接分享指南</h1>
+            <p>部署和分享您的文件下载链接，让其他人可以轻松获取资源</p>
+        </header>
+        
+        <div class="main-content">
+            <!-- 下载卡片 -->
+            <div class="card download-card">
+                <div class="card-header">
+                    <h2><i class="fas fa-download"></i> 文件下载</h2>
+                </div>
+                <div class="card-body">
+                    <h3>设计素材资源包</h3>
+                    <p>包含您所需的所有专业设计素材</p>
+                    
+                    <div class="file-name">
+                        kDYiuDnP9-1754933106058
+                    </div>
+                    
+                    <a href="downloads/kDYiuDnP9-1754933106058" download="设计素材合集.zip" class="download-btn">
+                        <i class="fas fa-download"></i> 立即下载
+                    </a>
+                    
+                    <div class="instructions">
+                        <p><i class="fas fa-info-circle"></i> 此文件将下载为：<strong>设计素材合集.zip</strong></p>
+                        <p><i class="fas fa-info-circle"></i> 下载后使用解压软件打开</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 分享指南卡片 -->
+            <div class="card">
+                <div class="card-header">
+                    <h2><i class="fas fa-share-square"></i> 分享指南</h2>
+                </div>
+                <div class="card-body">
+                    <div class="share-methods">
+                        <h3><i class="fas fa-link"></i> 分享下载链接</h3>
+                        
+                        <div class="url-box">
+                            https://your-website.com/download-page
+                        </div>
+                        
+                        <button class="copy-btn" id="copyUrlBtn">
+                            <i class="fas fa-copy"></i> 复制链接
+                        </button>
+                        
+                        <div class="method">
+                            <h4><i class="fab fa-github"></i> 通过 GitHub Pages 部署</h4>
+                            <ol class="steps">
+                                <li>创建 GitHub 仓库并上传网站文件</li>
+                                <li>在仓库设置中启用 GitHub Pages</li>
+                                <li>选择发布分支（如 main 或 master）</li>
+                                <li>保存后获取分享链接</li>
+                            </ol>
+                        </div>
+                        
+                        <div class="method">
+                            <h4><i class="fas fa-cloud-upload-alt"></i> 通过 Netlify 部署</h4>
+                            <ol class="steps">
+                                <li>访问 netlify.com 并注册账号</li>
+                                <li>拖拽网站文件夹到部署区域</li>
+                                <li>Netlify 自动生成唯一URL</li>
+                                <li>分享生成的链接给其他人</li>
+                            </ol>
+                        </div>
+                        
+                        <div class="method">
+                            <h4><i class="fas fa-server"></i> 通过自有服务器部署</h4>
+                            <ol class="steps">
+                                <li>将网站文件上传到服务器</li>
+                                <li>确保文件路径正确</li>
+                                <li>配置服务器权限</li>
+                                <li>分享您的域名链接</li>
+                            </ol>
+                        </div>
+                    </div>
+                    
+                    <div class="share-methods">
+                        <h3><i class="fas fa-users"></i> 分享方式</h3>
+                        
+                        <div class="method">
+                            <h4><i class="fas fa-envelope"></i> 电子邮件分享</h4>
+                            <p>将下载链接复制到邮件正文发送给他人</p>
+                        </div>
+                        
+                        <div class="method">
+                            <h4><i class="fab fa-whatsapp"></i> 即时通讯分享</h4>
+                            <p>通过微信、WhatsApp等应用直接分享链接</p>
+                        </div>
+                        
+                        <div class="method">
+                            <h4><i class="fas fa-qrcode"></i> 二维码分享</h4>
+                            <p>生成链接二维码，方便移动用户扫描访问</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card">
+            <div class="card-header">
+                <h2><i class="fas fa-lightbulb"></i> 最佳实践与提示</h2>
+            </div>
+            <div class="card-body">
+                <div class="method">
+                    <h4><i class="fas fa-shield-alt"></i> 安全提示</h4>
+                    <ul class="steps">
+                        <li>仅与需要文件的人分享链接</li>
+                        <li>定期检查文件下载权限</li>
+                        <li>考虑为下载链接设置密码保护</li>
+                    </ul>
+                </div>
+                
+                <div class="method">
+                    <h4><i class="fas fa-tachometer-alt"></i> 性能优化</h4>
+                    <ul class="steps">
+                        <li>大文件使用CDN加速下载</li>
+                        <li>压缩文件以减小下载大小</li>
+                        <li>确保服务器带宽充足</li>
+                    </ul>
+                </div>
+                
+                <div class="method">
+                    <h4><i class="fas fa-wrench"></i> 故障排除</h4>
+                    <ul class="steps">
+                        <li>无法下载？检查文件路径和权限</li>
+                        <li>下载慢？尝试不同时段或使用VPN</li>
+                        <li>链接失效？重新部署并更新链接</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>文件下载分享指南 &copy; 2023 | 让文件分享变得简单高效</p>
+        </footer>
+    </div>
+
+    <script>
+        // 复制链接功能
+        document.getElementById('copyUrlBtn').addEventListener('click', function() {
+            const url = "https://your-website.com/download-page";
+            navigator.clipboard.writeText(url).then(() => {
+                // 显示复制成功反馈
+                const originalText = this.innerHTML;
+                this.innerHTML = '<i class="fas fa-check"></i> 已复制到剪贴板';
+                
+                setTimeout(() => {
+                    this.innerHTML = originalText;
+                }, 2000);
+            }).catch(err => {
+                console.error('复制失败:', err);
+                alert('复制失败，请手动复制链接');
+            });
+        });
+        
+        // 下载按钮动画效果
+        document.querySelector('.download-btn').addEventListener('click', function(e) {
+            // 添加点击效果
+            this.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                this.style.transform = '';
+            }, 200);
+        });
+        
+        // 模拟下载开始提示
+        document.querySelector('.download-btn').addEventListener('click', function(e) {
+            setTimeout(() => {
+                alert('文件下载已开始！请检查您的下载文件夹。');
+            }, 500);
+        });
+    </script>
+</body>
+</html>
